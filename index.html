@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Priyankhi 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="lollies"></div>
+<canvas id="confetti"></canvas>
+
+<button id="musicBtn" class="hidden" aria-label="Toggle music">♪</button>
+
+<!-- Portrait frame: put her photo at images/priyankhi.jpg -->
+<div id="frame" class="hidden">
+  <div class="frame-ring"><img id="photo" src="priyankhi.jpg" alt="Priyankhi" onerror="this.style.display='none';this.parentNode.classList.add('empty')"></div>
+</div>
+
+<!-- 1. Grand opening -->
+<section class="screen active" id="s0">
+  <p class="small">A little surprise awaits…</p>
+  <h1 class="script big">For Someone Special</h1>
+  <button class="glow" id="enterBtn">ENTER</button>
+</section>
+
+<!-- 2. Reveal -->
+<section class="screen" id="s1">
+  <p class="small">Happy Birthday</p>
+  <h1 class="script huge" id="nameEl"></h1>
+  <div class="age" id="ageEl">15</div>
+  <p class="msg" id="msg1"> Happy Birthday</p>
+  <button class="glow" data-next>Continue ✨</button>
+</section>
+
+<!-- 3. Cake -->
+<section class="screen" id="s2">
+  <p class="small">Tap the candles to blow them out</p>
+  <div id="cake">
+    <svg viewBox="0 0 260 250" width="290">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#f6d9b8"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2dc"/><stop offset="1" stop-color="#f08ab4"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c4ff"/><stop offset="1" stop-color="#b79cf0"/></linearGradient>
+      </defs>
+      <ellipse cx="130" cy="238" rx="120" ry="10" fill="#0002"/>
+      <rect x="20" y="170" width="220" height="66" rx="14" fill="url(#g3)"/>
+      <path d="M20 190q18 18 36 0t36 0 36 0 36 0 36 0 36 0v-12H20z" fill="#fff8ee"/>
+      <rect x="50" y="110" width="160" height="64" rx="14" fill="url(#g2)"/>
+      <path d="M50 128q16 16 32 0t32 0 32 0 32 0v-12H50z" fill="#fff8ee"/>
+      <rect x="80" y="62" width="100" height="52" rx="12" fill="url(#g1)"/>
+      <path d="M80 80q10 12 20 0t20 0 20 0 20 0v-8H80z" fill="#e0334f"/>
+      <circle cx="130" cy="60" r="7" fill="#d62848"/><circle cx="104" cy="196" r="5" fill="#fff"/><circle cx="156" cy="152" r="5" fill="#fff"/><circle cx="196" cy="206" r="5" fill="#fff"/>
+    </svg>
+    <div class="candles">
+      <button class="candle"><i class="flame"></i><b></b></button>
+      <button class="candle"><i class="flame"></i><b></b></button>
+      <button class="candle"><i class="flame"></i><b></b></button>
+    </div>
+  </div>
+  <p class="msg" id="msg2">Make a wish 💫</p>
+  <button class="glow hidden" id="cakeNext" data-next>Next surprise 🎁</button>
+</section>
+
+<!-- 4. Gift -->
+<section class="screen" id="s3">
+  <p class="small" id="giftHint">Tap the gift to open it</p>
+  <div id="gift">
+    <div class="scarfWrap" id="scarfWrap">
+      <svg viewBox="0 0 300 310" width="270">
+        <defs>
+          <pattern id="knit" width="10" height="12" patternUnits="userSpaceOnUse">
+            <rect width="10" height="12" fill="#c4122f"/>
+            <path d="M0 1L5 11L10 1" stroke="#8e0a20" stroke-width="2" fill="none"/>
+            <path d="M0 3L5 12L10 3" stroke="#e8405a" stroke-width="1" fill="none" opacity=".6"/>
+          </pattern>
+          <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <g class="sway">
+          <path d="M112 128L178 134L196 296L128 300Z" fill="url(#knit)" stroke="#6d0818" stroke-width="2"/>
+          <path d="M112 128L178 134L196 296L128 300Z" fill="url(#shade)"/>
+          <path d="M165 126L232 116L262 292L198 300Z" fill="url(#knit)" stroke="#6d0818" stroke-width="2"/>
+          <path d="M165 126L232 116L262 292L198 300Z" fill="url(#shade)"/>
+          <path d="M128 296l68 4M198 300l64-8" stroke="#5a0614" stroke-width="5" stroke-dasharray="2 4"/>
+        </g>
+        <ellipse cx="150" cy="92" rx="108" ry="46" fill="url(#knit)" stroke="#6d0818" stroke-width="2"/>
+        <ellipse cx="150" cy="92" rx="108" ry="46" fill="url(#shade)"/>
+        <ellipse cx="150" cy="98" rx="62" ry="20" fill="#3b0813"/>
+        <ellipse cx="150" cy="98" rx="62" ry="20" fill="none" stroke="#e8405a" stroke-width="5" opacity=".5"/>
+      </svg>
+      <p class="caption script">Priya Ackerman 🥀</p>
+    </div>
+    <button id="box" aria-label="Open gift">
+      <span class="lid"></span><span class="body"></span>
+    </button>
+  </div>
+  <button class="glow hidden" id="giftNext" data-next>Play a little game 🎮</button>
+</section>
+
+<!-- 5. Game -->
+<section class="screen" id="s4">
+  <p class="small">Catch <span id="goal">10</span> sparkles ✨ &nbsp; <b id="score">0</b>/10</p>
+  <div id="arena"></div>
+  <button class="glow hidden" id="gameNext" data-next>Grand Finale 🎉</button>
+</section>
+
+<!-- 6. Finale -->
+<section class="screen" id="s5">
+  <h1 class="script huge">Happy Birthday<br><span id="nameEl2"></span></h1>
+  <p class="msg" id="finalMsg">Happy birthday! Wishing you good health, happiness, and a wonderful year ahead </p>
+  <p class="small">— from 🌹 </p>
+  <button class="glow" id="againBtn">🎊 More Confetti</button>
+  <button class="glow soft" id="singBtn">🎵 Hear the birthday song</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
